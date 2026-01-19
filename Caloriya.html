@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Caloriya | Daily Calorie Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #1abc9c;
+            color: white;
+            padding: 18px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        canvas {
+            max-width: 100%;
+        }
+
+        .note {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #555;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 13px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Caloriya</h1>
+    <p>Track your daily food calories easily</p>
+</header>
+
+<div class="container">
+    <h2>Calories Consumed Today</h2>
+    <canvas id="calorieChart"></canvas>
+    <div class="note">
+        Sample data for one day. Update food items and calories in the code.
+    </div>
+</div>
+
+<footer>
+    © 2026 Caloriya. All rights reserved.
+</footer>
+
+<script>
+    // Food items eaten today
+    const foodItems = [
+        "Breakfast - Idli",
+        "Lunch - Rice & Curry",
+        "Snack - Biscuit",
+        "Dinner - Chapati"
+    ];
+
+    // Corresponding calorie values
+    const calories = [
+        300,
+        650,
+        200,
+        450
+    ];
+
+    const ctx = document.getElementById("calorieChart").getContext("2d");
+
+    new Chart(ctx, {
+        type: "bar",
+        data: {
+            labels: foodItems,
+            datasets: [{
+                label: "Calories (kcal)",
+                data: calories,
+                backgroundColor: [
+                    "#3498db",
+                    "#e67e22",
+                    "#9b59b6",
+                    "#2ecc71"
+                ],
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: true
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: "Calories (kcal)"
+                    }
+                },
+                x: {
+                    title: {
+                        display: true,
+                        text: "Food Items"
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
